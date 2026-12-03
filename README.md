@@ -13,7 +13,7 @@ Université Paris-Saclay, CEA-List
 [![Poster](https://img.shields.io/badge/Poster-NeurIPS%202026-d62728)](assets/poster_neurips2026.pdf)
 [![Paper](https://img.shields.io/badge/Paper-coming%20soon-lightgrey)](#-citation)
 
-<a href="assets/poster_neurips2026.pdf"><img src="assets/poster_neurips2026.jpg" width="900" alt="NeurIPS 2026 poster"></a>
+<a href="assets/poster_neurips2026.pdf"><img src="assets/poster_neurips2026.png" width="900" alt="NeurIPS 2026 poster"></a>
 
 <img src="assets/teaser.jpg" width="900" alt="Good and bad flips overlap in softmax margin, separate along the SVD rank of the quantized feature space, and are disentangled by a confidence and a spectral score">
 
