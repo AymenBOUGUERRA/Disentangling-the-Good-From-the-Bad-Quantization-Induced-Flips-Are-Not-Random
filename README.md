@@ -10,6 +10,7 @@ Université Paris-Saclay, CEA-List
 
 [![Project page](https://img.shields.io/badge/Project-page-5046b8)](https://aymenbouguerra.github.io/Disentangling-the-Good-From-the-Bad-Quantization-Induced-Flips-Are-Not-Random/)
 [![Code](https://img.shields.io/badge/Code-CEA--List-24292f)](https://github.com/CEA-LIST/Disentangling-the-Good-From-the-Bad-Quantization-Induced-Flips-Are-Not-Random)
+[![Poster](https://img.shields.io/badge/Poster-NeurIPS%202026-d62728)](assets/poster_neurips2026.pdf)
 [![Paper](https://img.shields.io/badge/Paper-coming%20soon-lightgrey)](#-citation)
 
 <img src="assets/teaser.jpg" width="900" alt="Good and bad flips overlap in softmax margin, separate along the SVD rank of the quantized feature space, and are disentangled by a confidence and a spectral score">
