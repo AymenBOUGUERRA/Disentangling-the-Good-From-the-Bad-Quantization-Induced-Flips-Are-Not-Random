@@ -424,6 +424,7 @@
       <a href="#repair">Repair</a>
       <a href="#deployment">Deployment</a>
       <a href="#ablations">Ablations</a>
+      <a href="#appendix-measured">Appendix</a>
       <a href="#code">Code</a>
       <a href="#citation">Citation</a>
     </nav>
@@ -572,7 +573,7 @@
         <img src="assets/schematic.png" width="1790" height="551" loading="lazy" decoding="async"
              alt="Three-panel schematic. (a) Along the principal directions, rounding error overtakes the variance in the low-variance tail while the leading directions keep the class-level evidence. (b) Probability of the quantized prediction against the rank K of the reconstruction: a good flip emerges early and stays, a bad flip emerges only in the high-rank tail. (c) The gate keeps inputs scored as good flips or non-flips and repairs likely bad flips.">
       </a>
-      <figcaption><b>Why good and bad flips separate by rank</b> (schematic). <b>(a)</b> Rounding adds a noise component and a precision-grid constraint; along the principal directions, its error overtakes the variance in the low-variance tail, where fine within-class cues live, while the leading directions keep the class-level evidence. <b>(b)</b> A good flip is carried by the leading directions, so <i>ŷ<sub>q</sub></i> becomes and stays the argmax of the rank-<i>K</i> reconstruction at a low <i>K</i>; a bad flip is decided in the drowned tail and emerges only at high <i>K</i>. <b>(c)</b> The gate reads this rank trace from <i>M<sub>q</sub></i> alone, keeps inputs scored as good flips or non-flips, and repairs likely bad flips with the second-best class of <i>p<sub>q</sub></i> (T1/T2) or <i>ŷ<sub>b</sub></i> (T3).</figcaption>
+      <figcaption><b>Why good and bad flips separate by rank</b> (schematic). <b>(a)</b> Rounding adds a noise component and a precision-grid constraint; along the principal directions, its error overtakes the variance in the low-variance tail, where fine within-class cues live, while the leading directions keep the class-level evidence. <b>(b)</b> A good flip is carried by the leading directions, so <i>ŷ<sub>q</sub></i> becomes and stays the argmax of the rank-<i>K</i> reconstruction at a low <i>K</i>; a bad flip is decided in the drowned tail and emerges only at high <i>K</i>. <b>(c)</b> The gate reads this rank trace from <i>M<sub>q</sub></i> alone, keeps inputs scored as good flips or non-flips, and repairs likely bad flips with the second-best class of <i>p<sub>q</sub></i> (T1/T2) or <i>ŷ<sub>b</sub></i> (T3). Panel (a) measured on real features: <a href="#appendix-measured">Appendix&nbsp;A</a>.</figcaption>
     </figure>
     <figure class="fig-wide">
       <a class="plate" href="assets/method.png" target="_blank" rel="noopener noreferrer">
@@ -839,6 +840,37 @@
         <li><strong>Cost of T3.</strong> T3 keeps the full-precision model available, which suits compute- or energy-bound settings, not memory-bound LLM serving; T1 and T2 carry no such cost.</li>
         <li><strong>Coverage.</strong> The densest evidence is the 50-cell CLIP grid; the other families rest on a handful of cells each.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ===================== APPENDIX A ===================== -->
+  <section id="appendix-measured">
+    <div class="prose sec-head">
+      <span class="label">Appendix A</span>
+      <h2>Panel (a) of the schematic, measured</h2>
+    </div>
+    <div class="prose">
+      <p><b>Why this appendix.</b> Panel (a) of the <a href="#method">schematic</a> is a drawing: closed-form curves that illustrate the mechanism. Questions during the exchanges at NeurIPS 2026 asked what it looks like on real features, so we added the measured version here, after the camera-ready; it is not in the paper.</p>
+      <p><b>What is measured.</b> Along the principal directions <i>v<sub>k</sub></i> of the full-precision features (the basis of the spectrum figure above), the feature variance <i>&lambda;<sub>k</sub></i> = E[(<i>f<sub>b</sub></i>&middot;<i>v<sub>k</sub></i>)<sup>2</sup>] and the quantization error <i>&nu;<sub>k</sub></i> = E[((<i>f<sub>q</sub></i> &minus; <i>f<sub>b</sub></i>)&middot;<i>v<sub>k</sub></i>)<sup>2</sup>], and their ratio as an SNR. CLIP-B/16 W8A8: min-max PTQ (the generator of the spectrum figure, on CIFAR-10, CIFAR-100, EuroSAT and GTSRB) and QAT (the nine CLIP grid datasets of the flips figure). Each dataset is scaled to the same total variance; the line is the mean over datasets, the band their range.</p>
+      <p><b>What it shows.</b> As in the schematic, the error overtakes the variance in the low-variance tail: from rank &asymp;115 (PTQ) and &asymp;155 (QAT). The SNR falls from +6 to +8&nbsp;dB on ranks 1&ndash;7 to &minus;1 to &minus;2&nbsp;dB on ranks 128&ndash;511. Unlike the schematic, the error is not a flat floor: it decreases with rank too, only more slowly than the variance, so the leading directions are perturbed as well, but keep a positive SNR.</p>
+    </div>
+    <figure class="fig-wide" style="max-width: 760px; margin-left: auto; margin-right: auto;">
+      <a class="plate" href="assets/schematic_measured.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/schematic_measured.png" width="1522" height="909" loading="lazy" decoding="async"
+             alt="Measured version of panel (a): feature variance and quantization error per principal direction on log-log axes, averaged over datasets, for W8A8 PTQ (4 datasets) and W8A8 QAT (9 datasets), with the SNR below; the error overtakes the variance from rank about 115 (PTQ) and 155 (QAT).">
+      </a>
+      <figcaption><b>Panel (a), measured.</b> Top: feature variance <i>&lambda;<sub>k</sub></i> (solid) and quantization error <i>&nu;<sub>k</sub></i> (dashed) per principal direction, as a share of the total feature variance; shaded: ranks where the error stays above the variance. Bottom: SNR = 10&nbsp;log<sub>10</sub>(<i>&lambda;<sub>k</sub></i>/<i>&nu;<sub>k</sub></i>). Left: W8A8 min-max PTQ, 4 datasets; right: W8A8 QAT, 9 datasets.</figcaption>
+    </figure>
+    <div class="prose">
+      <p><b>Code.</b> The core of the measurement, per cell:</p>
+      <div class="bib"><pre>import numpy as np
+d = np.load(cell)                                   # one cell: features of M_b and M_q on the same inputs
+Fb = d['F_b'] - d['F_b'].mean(0); Fq = d['F_q'] - d['F_q'].mean(0)
+_, _, Vt = np.linalg.svd(Fb, full_matrices=False)   # principal directions v_k of f_b
+lam = ((Fb @ Vt.T) ** 2).mean(0)                    # feature variance along v_k
+nu  = (((Fq - Fb) @ Vt.T) ** 2).mean(0)             # quantization error along v_k
+snr_db = 10 * np.log10(lam / nu)                    # &lt; 0 dB: the error dominates direction k</pre></div>
+      <p>The release reproduces the figure and its numbers with <code>reproduce/fig2a_measured.py</code> (steps <code>fig3_cell</code>, <code>fig2a_ptq_*</code> and the nine CLIP-B/16 grid steps, then <code>python fig2a_measured.py cells_fig3 cells_grid --out fig2a_measured.pdf</code>).</p>
     </div>
   </section>
 
