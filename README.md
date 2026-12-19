@@ -92,8 +92,8 @@ If you find this work useful, please cite:
 ```bibtex
 @inproceedings{bouguerra2026disentangling,
   title     = {Disentangling the Good From the Bad: Quantization-Induced Flips Are Not Random},
-  author    = {Bouguerra, Aymen and Arnez, Fabio and Gomez-Villa, Alexandra and Mraidha, Chokri},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  author    = {Aymen Bouguerra and Fabio Arnez and Alexandra Gomez-Villa and Chokri Mraidha},
+  booktitle = {NeurIPS},
   year      = {2026}
 }
 ```
@@ -107,8 +107,8 @@ Chokri Mraidha and Fabio Arnez.
 @inproceedings{bouguerra26a,
   title     = {Less Precise Can Be More Reliable: A Systematic Evaluation
                of Quantization's Impact on {VLMs} Beyond Accuracy},
-  author    = {Bouguerra, Aymen and Montoya Vasquez, Daniel Alfonso and Gomez-Villa, Alexandra
-               and Mraidha, Chokri and Arnez, Fabio},
+  author    = {Aymen Bouguerra and Daniel Alfonso {Montoya Vasquez} and Alexandra Gomez-Villa
+               and Chokri Mraidha and Fabio Arnez},
   booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
   pages     = {9363--9391},
   year      = {2026},
