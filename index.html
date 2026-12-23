@@ -267,6 +267,7 @@
   .showcase figure { margin: 0; }
   .plate.deck { padding: 0; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
   .plate.deck iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .plate.deck video { display: block; width: 100%; height: 100%; }
   figure { margin: 30px 0; }
   .plate {
     display: block; background: var(--plate); border: 1px solid var(--plate-line);
@@ -417,6 +418,7 @@
   <div class="topbar-inner">
     <a class="brand" href="#top">Disentangling the Good From the Bad: Quantization-Induced Flips Are Not Random</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#demo">Demo</a>
       <a href="#abstract">Abstract</a>
       <a href="#flips">Flips</a>
       <a href="#method">Method</a>
@@ -478,6 +480,20 @@
         <img src="assets/poster_neurips2026.png" width="4800" height="3106" alt="NeurIPS 2026 poster: Disentangling the Good From the Bad: Quantization-Induced Flips Are Not Random">
       </a>
       <figcaption><b>NeurIPS 2026 poster.</b> Click the poster to open the full-resolution PDF.</figcaption>
+    </figure>
+  </div>
+
+  <!-- ===================== DEMO ===================== -->
+  <div class="showcase" id="demo">
+    <figure>
+      <div class="plate deck">
+        <video controls playsinline preload="metadata" poster="assets/demo_poster.jpg" width="1920" height="1080"
+               aria-label="Video demo: why a compressed model changes its answer, read from low rank to high rank">
+          <source src="assets/demo.mp4" type="video/mp4">
+          <a href="assets/demo.mp4">Download the video demo (MP4).</a>
+        </video>
+      </div>
+      <figcaption><b>Video demo</b> (109&nbsp;s, no sound). Why a compressed model changes its answer, and how reading it from low rank to high rank tells a <span class="good">good</span> flip from a <span class="bad">bad</span> one. An illustration of the principle: rank is drawn as sharpness and compression as damaged fine detail; each answer is what CLIP ViT-L/14 says about the picture shown.</figcaption>
     </figure>
   </div>
 
@@ -850,13 +866,13 @@
       <h2>Panel (a) of the schematic, measured</h2>
     </div>
     <div class="prose">
-      <p><b>Why this appendix.</b> Panel (a) of the <a href="#method">schematic</a> is a drawing: closed-form curves that illustrate the mechanism. Questions during the exchanges at NeurIPS 2026 asked what it looks like on real features, so we added the measured version here, after the camera-ready; it is not in the paper.</p>
-      <p><b>What is measured.</b> Along the principal directions <i>v<sub>k</sub></i> of the full-precision features (the basis of the spectrum figure above), the feature variance <i>&lambda;<sub>k</sub></i> = E[(<i>f<sub>b</sub></i>&middot;<i>v<sub>k</sub></i>)<sup>2</sup>] and the quantization error <i>&nu;<sub>k</sub></i> = E[((<i>f<sub>q</sub></i> &minus; <i>f<sub>b</sub></i>)&middot;<i>v<sub>k</sub></i>)<sup>2</sup>], and their ratio as an SNR. CLIP-B/16 W8A8: min-max PTQ (the generator of the spectrum figure, on CIFAR-10, CIFAR-100, EuroSAT and GTSRB) and QAT (the nine CLIP grid datasets of the flips figure). Each dataset is scaled to the same total variance; the line is the mean over datasets, the band their range.</p>
+      <p><b>Why this appendix.</b> Panel (a) of the <a href="#method">schematic</a> is a drawing: closed-form curves that illustrate the mechanism. Questions during the exchanges at NeurIPS 2026 asked what it looks like on real features, so we added the measured version here and to the appendix of the paper.</p>
+      <p><b>What is measured.</b> Along the principal directions <i>v<sub>k</sub></i> of the full-precision features (the basis of the spectrum figure above), the feature variance <i>&lambda;<sub>k</sub></i> = E[(<i>f<sub>b</sub></i>&middot;<i>v<sub>k</sub></i>)<sup>2</sup>] and the quantization error <i>&nu;<sub>k</sub></i> = E[((<i>f<sub>q</sub></i> &minus; <i>f<sub>b</sub></i>)&middot;<i>v<sub>k</sub></i>)<sup>2</sup>], and their ratio as an SNR. CLIP-B/16 W8A8: min-max PTQ (the generator of the spectrum figure, on CIFAR-10, CIFAR-100, EuroSAT and GTSRB) and QAT (CIFAR-10, CIFAR-100, EuroSAT, FashionMNIST, Flowers-102, GTSRB, Pets, STL-10 and SVHN). Each dataset is scaled to the same total variance; the line is the mean over datasets, the band their range.</p>
       <p><b>What it shows.</b> As in the schematic, the error overtakes the variance in the low-variance tail: from rank &asymp;115 (PTQ) and &asymp;155 (QAT). The SNR falls from +6 to +8&nbsp;dB on ranks 1&ndash;7 to &minus;1 to &minus;2&nbsp;dB on ranks 128&ndash;511. Unlike the schematic, the error is not a flat floor: it decreases with rank too, only more slowly than the variance, so the leading directions are perturbed as well, but keep a positive SNR.</p>
     </div>
-    <figure class="fig-wide" style="max-width: 760px; margin-left: auto; margin-right: auto;">
+    <figure class="fig-wide">
       <a class="plate" href="assets/schematic_measured.png" target="_blank" rel="noopener noreferrer">
-        <img src="assets/schematic_measured.png" width="1522" height="909" loading="lazy" decoding="async"
+        <img src="assets/schematic_measured.png" width="3044" height="1818" loading="lazy" decoding="async"
              alt="Measured version of panel (a): feature variance and quantization error per principal direction on log-log axes, averaged over datasets, for W8A8 PTQ (4 datasets) and W8A8 QAT (9 datasets), with the SNR below; the error overtakes the variance from rank about 115 (PTQ) and 155 (QAT).">
       </a>
       <figcaption><b>Panel (a), measured.</b> Top: feature variance <i>&lambda;<sub>k</sub></i> (solid) and quantization error <i>&nu;<sub>k</sub></i> (dashed) per principal direction, as a share of the total feature variance; shaded: ranks where the error stays above the variance. Bottom: SNR = 10&nbsp;log<sub>10</sub>(<i>&lambda;<sub>k</sub></i>/<i>&nu;<sub>k</sub></i>). Left: W8A8 min-max PTQ, 4 datasets; right: W8A8 QAT, 9 datasets.</figcaption>
